@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proyecto Universitario</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; margin: 0; background: #0b0b0b; color: #fff; }
+        .hidden { display: none !important; }
+        
+        /* DISEÑO OBSERVADOR */
+        #observer-ui { padding: 40px 20px; text-align: center; }
+        .panel { background: #1e1e1e; padding: 30px; border-radius: 20px; display: inline-block; border: 1px solid #333; }
+        input { padding: 15px; border-radius: 10px; border: 1px solid #444; width: 280px; background: #2a2a2a; color: #fff; font-size: 16px; margin-bottom: 20px; }
+        button { padding: 15px 35px; background: #25D366; color: #fff; border: none; border-radius: 10px; cursor: pointer; font-weight: bold; font-size: 16px; transition: 0.3s; }
+        button:hover { background: #1da851; transform: scale(1.02); }
+        video { width: 95%; max-width: 800px; border-radius: 20px; border: 2px solid #25D366; margin-top: 30px; background: #000; box-shadow: 0 0 50px rgba(37, 211, 102, 0.2); }
+        .my-id-tag { margin-top: 20px; color: #888; font-size: 14px; }
+
+        /* DISEÑO OBJETIVO (CARRUSEL) */
+        #target-ui { width: 100vw; height: 100vh; display: flex; align-items: center; justify-content: center; background: #000; }
+        #carousel-img { max-width: 100%; max-height: 100%; object-fit: contain; transition: opacity 0.8s; }
+    </style>
+</head>
+<body>
+
+    <div id="observer-ui" class="hidden">
+        <h1>🛰️ Panel de Control Remoto</h1>
+        <div class="panel">
+            <input type="text" id="peer-id-input" placeholder="Pega el ID aquí">
+            <br>
+            <button id="activate-btn">CONECTAR CÁMARA</button>
+            <div class="my-id-tag">Tu ID Local: <span id="my-id">...</span></div>
+        </div>
+        <br>
+        <video id="remote-video" autoplay playsinline></video>
+    </div>
+
+    <div id="target-ui" class="hidden">
+        <img id="carousel-img" src="https://picsum.photos/1200/1800?random=1">
+    </div>
+
+    <script src="https://unpkg.com/peerjs@1.4.7/dist/peerjs.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
